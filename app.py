@@ -1,9 +1,10 @@
 from flask import Flask, request, jsonify
 import requests
+import os
 
 app = Flask(__name__)
 
-API_KEY = "AIzaSyA9vPy8JXiAw8Er974sUxzqcgrGABeGQoI"
+API_KEY = os.environ.get("GOOGLE_API_KEY")
 
 @app.route("/check_url", methods=["POST"])
 def check_url():
